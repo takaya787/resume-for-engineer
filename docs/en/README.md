@@ -165,9 +165,9 @@ _Period: August 2026 - December 2026 | Team Size: 3 people | Technology: Rails, 
 
 **Execution:**
 
-- Inventoried processes unique to the legacy system and, after agreement with business stakeholders, either retired them or consolidated them into the shared platform
-- Automated QA with AI agents to compare old and new payout results in a production-equivalent environment, rehearsing the production migration schedule in advance
-- Reached agreement with accounting, customer support, PMs, and the payout operations team on bank accounts, operations, customer-facing messaging, and the year-end payout schedule
+- Inventoried business requirements and decided, for each process unique to the legacy system, whether to consolidate it into the shared platform or retire it, finalizing the integration scope in agreement with business stakeholders
+- Systematized verification to guarantee migration quality: automated QA with AI agents to compare old and new payout results in a production-equivalent environment, and rehearsed the production migration schedule in advance
+- Drove cross-department consensus building and the design of migration operations, reaching agreement with accounting, customer support, PMs, and the payout operations team on bank accounts, operations, customer-facing messaging, and the year-end payout schedule
 
 **Results:**
 
