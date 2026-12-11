@@ -138,27 +138,43 @@ _Period: July 2026 - August 2026 | Team Size: 4 people | Technology: Rails 8, Ru
 
 ---
 
-<!-- プロジェクト 4：内容が固まるまで非表示
-**[Project 4] STORES Online Shop Payout System Replacement**
-_Period: September 2026 - Current (planned through December 2026) | Team Size: FIXME people | Technology: FIXME | Role: FIXME_
+**[Project 4] STORES Online Shop Payout System Platform Integration**
+_Period: August 2026 - December 2026 | Team Size: 3 people | Technology: Rails, MongoDB | Role: Tech Lead_
 
-**Purpose:**
+**Overview:**
 
-- **Migrating the online shop's payout system to the company-wide unified payout platform as a foundation for future financial services**
-- **Consolidating the many legacy transfer processes in the online shop to streamline operations**
+- **Consolidating the EC business's payout processing, which ran on a dedicated EC-only system, into the company-wide payout platform already used by other businesses**
+- Covered monthly payouts and same-day payouts (early access to sales proceeds), involving millions of sales records and monthly payouts in the billions of yen
 
-**Responsibilities:**
+**Role:**
 
-- FIXME: Responsibility 1
-- FIXME: Responsibility 2
-- FIXME: Responsibility 3
+- Served as Tech Lead in a team of 3, responsible for design, migration planning, implementation, QA, and coordination with related departments
+
+**Challenges and Constraints:**
+
+- Keep the payout dates and amounts visible to merchants unchanged through the migration
+- Migrate without downtime while payments were continuously being processed
+- Guarantee the correctness of payout amounts before and after the migration, since payout errors directly affect merchants' cash flow
+- The legacy system and the new platform shared the same MongoDB, so the migration meant switching which system handles payout processing on the same database rather than moving data to a different database
+
+**Key Decisions:**
+
+- Released first a flow in which newly opened merchants receive payouts on the new platform from the start
+- For existing merchants, set up a period of dual writes in which the legacy and new payout processing recorded their results to different tables in the same data store (MongoDB), and adopted a phased rollout that allowed switchover and rollback per merchant
+- Defined the migration criterion as "unpaid balances match across both systems," and advanced to each next phase only after automated reconciliation of the records in both tables showed no discrepancies
+
+**Execution:**
+
+- Inventoried business requirements and decided, for each process unique to the legacy system, whether to consolidate it into the shared platform or retire it, finalizing the integration scope in agreement with business stakeholders
+- Systematized verification to guarantee migration quality: automated QA with AI agents to compare old and new payout results in a production-equivalent environment, and rehearsed the production migration schedule in advance
+- Drove cross-department consensus building and the design of migration operations, reaching agreement with accounting, customer support, PMs, and the payout operations team on bank accounts, operations, customer-facing messaging, and the year-end payout schedule
 
 **Results:**
 
-- FIXME: Results
+- Completed the migration of all merchants, unifying the EC-only payout processing on the shared platform
+- Reduced the operational burden of payout processing and laid the foundation for future payout feature development
 
 ---
--->
 
 ### DeNA Co., Ltd. | Software Engineer (April 2022 - January 2025)
 
