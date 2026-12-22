@@ -104,7 +104,7 @@ _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby
 
 **Role:**
 
-- Split the work among four engineers into three epics — payments, screening, and payouts — and owned payments and payouts, mainly leading payments and defining the payment release strategy
+- The PSP migration project comprised three epics — payments, screening, and payouts. I mainly owned payments and defined the payment release strategy, and also contributed to development of the payout epic
 
 **Challenges and Constraints:**
 
