@@ -2,7 +2,7 @@
 
 ## Basic Information
 
-| Key           | Value                                                                    |
+| Item          | Details                                                                  |
 | ------------- | ------------------------------------------------------------------------ |
 | Name          | Takaya Ebino                                                             |
 | Date of Birth | March 18, 1999                                                           |

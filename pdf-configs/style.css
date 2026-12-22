@@ -37,5 +37,26 @@ th {
 
 hr {
   border-top: 1px solid #ddd;
-  margin: 30px 0;
+  margin: 20px 0;
+}
+
+/* 見出しと、見出しとして使っている太字の行だけがページ末に残らないようにする */
+h1,
+h2,
+h3,
+h4,
+p:has(> strong:first-child) {
+  break-after: avoid;
+}
+
+p:has(> strong:first-child),
+li {
+  break-inside: avoid;
+}
+
+/* プロジェクト名の次の行に期間・チーム規模を置く。
+   em を display: block にすると、上の break-after: avoid が効かなくなる */
+p > strong:first-child:has(+ em)::after {
+  content: "\A";
+  white-space: pre;
 }

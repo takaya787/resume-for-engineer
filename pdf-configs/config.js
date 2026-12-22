@@ -1,13 +1,15 @@
 module.exports = {
   stylesheet: "./pdf-configs/style.css",
   body_class: "markdown-body",
+  // PDF のタイトルを原稿の見出し 1 にする(指定しないと localhost の URL になる)
+  script: [{ content: "document.title = document.querySelector('h1').textContent;" }],
   marked_options: {
     headerIds: false,
     smartypants: true,
   },
   pdf_options: {
     format: "A4",
-    margin: "30mm 20mm",
+    margin: "20mm 20mm",
     printBackground: true,
     headerTemplate: "<style>\n  section {\n    margin: 0 auto;\n    font-size: 9px;\n  }\n</style>",
     footerTemplate:
