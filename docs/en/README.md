@@ -165,7 +165,7 @@ _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ru
 ---
 
 **[Project 4] STORES Online Shop Payout System Platform Integration**
-_Period: August 2026 - December 2026 | Team Size: 3 people | Technology: Rails, MongoDB | Role: Tech Lead_
+_Period: August 2026 - Present | Team Size: 3 people | Technology: Rails, MongoDB | Role: Tech Lead_
 
 **Overview:**
 
