@@ -21,25 +21,27 @@
 
 ## Summary & Key Strengths
 
-Software engineer with **over 5 years of full-stack engineering experience**, specializing in **payment system development** and **team management as a Scrum Master**.
+Software engineer with **over 4 years of full-stack development experience** across both entertainment and fintech. At my first company, DeNA, I developed the live streaming service Voice Pococha; at my second, STORES, I design and migrate payment and payout platforms.
 
 **Core Strengths:**
 
-- Extensive hands-on experience in **payment system design and implementation** (Amazon Pay, GMO, Stripe)
-- Domain knowledge across the full payment lifecycle: merchant screening, payment processing, and settlement
-- Payment system migration (Stripe→GMO) design and implementation experience
-- **Team management experience** leading a 7-member team as Scrum Master
+- User-facing product development in entertainment (Voice Pococha, Rails/Vue) and introduction of new payment methods (Amazon Pay, Apple Pay, Google Pay)
+- Design and implementation of payment and payout platforms in fintech (GMO, Stripe, 3D Secure), with domain knowledge of the entire platform including merchant screening
+- Defined release strategies that completed, with zero downtime and phased rollouts, a payment migration (Stripe→GMO) for a service with monthly GMV of about 1.5 billion yen and an integration into the company-wide payout platform
+- Team management of 7 members as Scrum Master, and Tech Lead experience for teams of 2–3
 - Full-stack development using Ruby on Rails, Java/Spring Boot, TypeScript (React/Vue)
 
 ---
 
 ## Self-Introduction
 
-**Engineer capable of end-to-end payment system design and migration**
+**Engineer who can own both entertainment product development and fintech platform reliability**
 
-For more than 5 years at DeNA and STORES, I have built my career as a full-stack engineer specializing in payment systems. At DeNA, I introduced three payment methods — Amazon Pay, Apple Pay, and Google Pay. At STORES, I completed a Stripe-to-GMO payment migration with zero downtime for a service with GMV of over 1 billion yen, contributing to annual cost savings of tens of millions of yen.
+At my first company, DeNA, I developed user-facing features for the live streaming service Voice Pococha, serving as Development Leader in my second year and Scrum Master in my third. I also introduced three payment methods — Amazon Pay, Apple Pay, and Google Pay — handling money-related implementation even in the entertainment domain.
 
-Beyond payment integration, I have hands-on experience in designing and migrating entire payment infrastructures — including merchant screening and settlement. I can address domain-specific technical challenges such as full-stack 3D Secure authentication and ensuring data integrity during migration. Going forward, I aim to leverage this expertise to take on larger-scale payment infrastructure projects and technical decision-making.
+At my second company, STORES, I shifted my focus to fintech and completed a zero-downtime payment migration from Stripe to GMO for a service with monthly GMV of about 1.5 billion yen. I mainly owned payments, up to defining the release strategy, and have since consistently worked on payments and payouts — leading the payment rate revision release and serving as Tech Lead for the integration into the company-wide payout platform.
+
+My strength is having the judgment for both: entertainment development that delivers user experiences quickly, and fintech platform development that can neither stop nor make mistakes. I can tackle technical challenges that demand reliability, such as 3D Secure redirects with server-side state management, third-party card data migration with integrity verification, and zero-downtime migration through dual writes and automated reconciliation. Going forward, I aim to build on this experience to take part in building larger-scale platforms and in technical decision-making.
 
 ---
 
@@ -66,11 +68,9 @@ Beyond payment integration, I have hands-on experience in designing and migratin
   <img alt="CircleCI" src="https://img.shields.io/badge/CircleCI-%23161616.svg?logo=circleci&style=flat" />
 </p>
 
-### Specialized Areas
+### Design & Infrastructure
 
-- Payment system design and implementation (Amazon Pay, GMO Payment Gateway, Stripe)
 - System design with eventual consistency across multiple services in microservice architecture
-- Team management (Scrum Master)
 - Infrastructure construction and maintenance in AWS environments
 
 ---
@@ -136,13 +136,12 @@ _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby
 
 ---
 
-**[Project 3] STORES Booking Payment Fee Reduction for SMBs**
+**[Project 3] STORES Reservation Payment Rate Change for Plan Revision**
 _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ruby 4.0 | Role: Lead Engineer_
 
 **Overview:**
 
-- **Revising payment rates for all stores alongside a plan change, reducing payment fees for SMBs that meet the application criteria**
-- The fee reduction covered about 30% of all stores (tens of thousands); the eligibility criteria came from the business side and the rate structure from the planning team
+- **Switching the prepayment rates of all merchants to new rates alongside a plan change**
 
 **Role:**
 
@@ -160,6 +159,7 @@ _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ru
 
 **Execution:**
 
+- Introduced a rate change feature with a specified effective date, enabling the new rates to be registered in advance
 - Introduced a scheduled batch that verifies post-payment rates and an audit trail of rate diffs, so incorrect rates could be detected and traced early after release
 
 **Results:**
