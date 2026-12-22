@@ -68,11 +68,6 @@ My strength is having the judgment for both: entertainment development that deli
   <img alt="CircleCI" src="https://img.shields.io/badge/CircleCI-%23161616.svg?logo=circleci&style=flat" />
 </p>
 
-### Design & Infrastructure
-
-- System design with eventual consistency across multiple services in microservice architecture
-- Infrastructure construction and maintenance in AWS environments
-
 ---
 
 ## Professional Experience
@@ -170,7 +165,7 @@ _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ru
 ---
 
 **[Project 4] STORES Online Shop Payout System Platform Integration**
-_Period: August 2026 - December 2026 | Team Size: 3 people | Technology: Rails, MongoDB | Role: Tech Lead_
+_Period: August 2026 - Present | Team Size: 3 people | Technology: Rails, MongoDB | Role: Tech Lead_
 
 **Overview:**
 
@@ -186,7 +181,6 @@ _Period: August 2026 - December 2026 | Team Size: 3 people | Technology: Rails, 
 - Keep the payout dates and amounts visible to merchants unchanged through the migration
 - Migrate without downtime while payments were continuously being processed
 - Guarantee the correctness of payout amounts before and after the migration, since payout errors directly affect merchants' cash flow
-- The legacy system and the new platform shared the same MongoDB, so the migration meant switching which system handles payout processing on the same database rather than moving data to a different database
 
 **Key Decisions:**
 
