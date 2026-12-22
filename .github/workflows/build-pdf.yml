@@ -9,6 +9,7 @@ jobs:
   build:
     name: build pdf and upload release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
