@@ -68,11 +68,6 @@ My strength is having the judgment for both: entertainment development that deli
   <img alt="CircleCI" src="https://img.shields.io/badge/CircleCI-%23161616.svg?logo=circleci&style=flat" />
 </p>
 
-### Design & Infrastructure
-
-- System design with eventual consistency across multiple services in microservice architecture
-- Infrastructure construction and maintenance in AWS environments
-
 ---
 
 ## Professional Experience

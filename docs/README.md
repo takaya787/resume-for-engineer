@@ -68,11 +68,6 @@
   <img alt="CircleCI" src="https://img.shields.io/badge/CircleCI-%23161616.svg?logo=circleci&style=flat" />
 </p>
 
-### 設計・インフラ
-
-- マイクロサービス環境での複数サービス間の結果整合性を意識したシステム設計
-- AWS 環境でのインフラ構築・保守
-
 ---
 
 ## 職務経歴
