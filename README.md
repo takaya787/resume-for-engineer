@@ -27,8 +27,8 @@ An automated resume management system with multi-format publishing (Markdown, PD
 
 ## Prerequisites
 
-- Node.js v18 or higher
-- pnpm (version pinned via `packageManager` in `package.json`)
+- Node.js v26 or higher (`engines.node` in `package.json`, `.nvmrc`)
+- pnpm 12.30.1 (pinned via `packageManager` in `package.json`)
 - Git
 
 ## Getting Started
@@ -64,7 +64,10 @@ resume-for-engineer/
 │       ├── build-pdf.yml   # PDF generation on tag push
 │       └── lint-text.yml   # Text linting on push/PR
 ├── .textlintrc             # Japanese text linting rules
-└── package.json            # Project dependencies and scripts
+├── .nvmrc                  # Node.js version (26) used by CI
+├── package.json            # Project dependencies and scripts
+├── pnpm-lock.yaml          # pnpm lockfile
+└── pnpm-workspace.yaml     # pnpm settings (allowed build scripts)
 ```
 
 ## Features
@@ -82,7 +85,7 @@ pnpm run lint
 **Auto-fix issues:**
 
 ```bash
-pnpm run lint:fix
+pnpm run fix
 ```
 
 **CI:**
@@ -101,17 +104,16 @@ pnpm run lint:fix
 
 Generate professional PDFs from Markdown using [md-to-pdf](https://www.npmjs.com/package/md-to-pdf).
 
-**Generate both Japanese and English PDFs:**
+**Generate Japanese PDF** (`docs/README.pdf`):
 
 ```bash
 pnpm run build:pdf
 ```
 
-**Generate specific language:**
+**Generate English PDF** (`docs/en/README.pdf`):
 
 ```bash
-pnpm run build:pdf:ja    # Japanese only
-pnpm run build:pdf:en    # English only
+pnpm run build-en:pdf
 ```
 
 **Customization:**
@@ -171,13 +173,14 @@ pnpm run lint
 3. Fix any linting issues:
 
 ```bash
-pnpm run lint:fix
+pnpm run fix
 ```
 
 4. Preview PDF output:
 
 ```bash
-pnpm run build:pdf
+pnpm run build:pdf      # Japanese
+pnpm run build-en:pdf   # English
 ```
 
 5. Commit and push:
@@ -185,7 +188,7 @@ pnpm run build:pdf
 ```bash
 git add docs/
 git commit -m "Update work experience"
-git push origin main
+git push origin master
 ```
 
 ### Publishing a New Version
@@ -227,13 +230,13 @@ Modify `docs/_config.yml` for Jekyll theme customization:
 
 ## Available Scripts
 
-| Script                 | Description                                         |
-| ---------------------- | --------------------------------------------------- |
-| `pnpm run lint`         | Check text quality with textlint                    |
-| `pnpm run lint:fix`     | Auto-fix linting issues                             |
-| `pnpm run build:pdf`    | Generate both Japanese and English PDFs             |
-| `pnpm run build:pdf:ja` | Generate Japanese PDF only                          |
-| `pnpm run build:pdf:en` | Generate English PDF only                           |
+| Script                  | Description                                       |
+| ----------------------- | ------------------------------------------------- |
+| `pnpm run lint`         | Check `docs/README.md` with textlint              |
+| `pnpm run fix`          | Auto-fix textlint issues in `docs/README.md`      |
+| `pnpm run build:pdf`    | Generate the Japanese PDF from `docs/README.md`   |
+| `pnpm run build-en:pdf` | Generate the English PDF from `docs/en/README.md` |
+
 ## Troubleshooting
 
 ### PDF Generation Issues
@@ -247,6 +250,7 @@ pnpm install
 
 # Try generating again
 pnpm run build:pdf
+pnpm run build-en:pdf
 ```
 
 ### Textlint Errors
@@ -254,7 +258,7 @@ pnpm run build:pdf
 If textlint reports errors:
 
 1. Review the specific rule violation in the output
-2. Fix manually or use `pnpm run lint:fix` for auto-fixes
+2. Fix manually or use `pnpm run fix` for auto-fixes
 3. For false positives, add exceptions in `.textlintrc`
 
 ## License

@@ -136,13 +136,12 @@ _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby
 
 ---
 
-**[Project 3] STORES Reservation Payment Fee Reduction for SMBs**
+**[Project 3] STORES Reservation Payment Rate Change for Plan Revision**
 _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ruby 4.0 | Role: Lead Engineer_
 
 **Overview:**
 
-- **Revising payment rates for all stores alongside a plan change, reducing payment fees for SMBs that meet the application criteria**
-- The fee reduction covered about 30% of all stores (tens of thousands); the eligibility criteria came from the business side and the rate structure from the planning team
+- **Switching the prepayment rates of all merchants to new rates alongside a plan change**
 
 **Role:**
 
@@ -160,6 +159,7 @@ _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ru
 
 **Execution:**
 
+- Introduced a rate change feature with a specified effective date, enabling the new rates to be registered in advance
 - Introduced a scheduled batch that verifies post-payment rates and an audit trail of rate diffs, so incorrect rates could be detected and traced early after release
 
 **Results:**
