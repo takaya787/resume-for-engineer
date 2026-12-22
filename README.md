@@ -48,12 +48,6 @@ cd resume-for-engineer
 pnpm install
 ```
 
-3. Set up Git hooks:
-
-```bash
-pnpm run prepare
-```
-
 ### Project Structure
 
 ```
@@ -91,10 +85,9 @@ pnpm run lint
 pnpm run lint:fix
 ```
 
-**Pre-commit hook:**
+**CI:**
 
-- Automatically runs textlint before each commit via [husky](https://github.com/typicode/husky)
-- Prevents commits with linting errors
+- Automatically runs textlint on every push and pull request via GitHub Actions (`.github/workflows/lint-text.yml`)
 - Configure rules in `.textlintrc`
 
 **Supported rules:**
@@ -241,8 +234,6 @@ Modify `docs/_config.yml` for Jekyll theme customization:
 | `pnpm run build:pdf`    | Generate both Japanese and English PDFs             |
 | `pnpm run build:pdf:ja` | Generate Japanese PDF only                          |
 | `pnpm run build:pdf:en` | Generate English PDF only                           |
-| `pnpm run prepare`      | Set up Git hooks (runs automatically after install) |
-
 ## Troubleshooting
 
 ### PDF Generation Issues
@@ -266,16 +257,6 @@ If textlint reports errors:
 2. Fix manually or use `pnpm run lint:fix` for auto-fixes
 3. For false positives, add exceptions in `.textlintrc`
 
-### Git Hooks Not Working
-
-Reinstall hooks:
-
-```bash
-pnpm run prepare
-# or
-pnpm exec husky install
-```
-
 ## License
 
 This project structure can be freely used as a template for your own resume.
@@ -286,5 +267,4 @@ Built with:
 
 - [textlint](https://github.com/textlint/textlint) - Text linting
 - [md-to-pdf](https://www.npmjs.com/package/md-to-pdf) - PDF generation
-- [husky](https://github.com/typicode/husky) - Git hooks
 - [Jekyll](https://jekyllrb.com/) - GitHub Pages publishing
