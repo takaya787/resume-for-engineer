@@ -94,7 +94,7 @@ _Period: February 2025 - May 2025 | Team Size: 8 people | Technology: Java 8, Sp
 
 ---
 
-**[Project 2] STORES Booking Payment System Migration**
+**[Project 2] STORES Reservation Payment System Migration**
 _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby 3.4 | Role: Member_
 
 **Purpose:**
@@ -116,7 +116,7 @@ _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby
 
 ---
 
-**[Project 3] STORES Booking Payment Fee Reduction for SMBs**
+**[Project 3] STORES Reservation Payment Fee Reduction for SMBs**
 _Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ruby 4.0 | Role: Lead Engineer_
 
 **Overview:**
