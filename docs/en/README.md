@@ -181,7 +181,6 @@ _Period: August 2026 - Present | Team Size: 3 people | Technology: Rails, MongoD
 - Keep the payout dates and amounts visible to merchants unchanged through the migration
 - Migrate without downtime while payments were continuously being processed
 - Guarantee the correctness of payout amounts before and after the migration, since payout errors directly affect merchants' cash flow
-- The legacy system and the new platform shared the same MongoDB, so the migration meant switching which system handles payout processing on the same database rather than moving data to a different database
 
 **Key Decisions:**
 
