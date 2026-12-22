@@ -28,7 +28,7 @@ An automated resume management system with multi-format publishing (Markdown, PD
 ## Prerequisites
 
 - Node.js v18 or higher
-- npm or yarn package manager
+- pnpm (version pinned via `packageManager` in `package.json`)
 - Git
 
 ## Getting Started
@@ -45,17 +45,7 @@ cd resume-for-engineer
 2. Install dependencies:
 
 ```bash
-npm install
-# or
-yarn install
-```
-
-3. Set up Git hooks:
-
-```bash
-npm run prepare
-# or
-yarn prepare
+pnpm install
 ```
 
 ### Project Structure
@@ -86,23 +76,18 @@ Ensures high-quality Japanese technical writing with [textlint](https://github.c
 **Manual linting:**
 
 ```bash
-npm run lint
-# or
-yarn lint
+pnpm run lint
 ```
 
 **Auto-fix issues:**
 
 ```bash
-npm run lint:fix
-# or
-yarn lint:fix
+pnpm run lint:fix
 ```
 
-**Pre-commit hook:**
+**CI:**
 
-- Automatically runs textlint before each commit via [husky](https://github.com/typicode/husky)
-- Prevents commits with linting errors
+- Automatically runs textlint on every push and pull request via GitHub Actions (`.github/workflows/lint-text.yml`)
 - Configure rules in `.textlintrc`
 
 **Supported rules:**
@@ -119,16 +104,14 @@ Generate professional PDFs from Markdown using [md-to-pdf](https://www.npmjs.com
 **Generate both Japanese and English PDFs:**
 
 ```bash
-npm run build:pdf
-# or
-yarn build:pdf
+pnpm run build:pdf
 ```
 
 **Generate specific language:**
 
 ```bash
-npm run build:pdf:ja    # Japanese only
-npm run build:pdf:en    # English only
+pnpm run build:pdf:ja    # Japanese only
+pnpm run build:pdf:en    # English only
 ```
 
 **Customization:**
@@ -182,19 +165,19 @@ git push origin v1.0.0
 2. Check formatting locally:
 
 ```bash
-npm run lint
+pnpm run lint
 ```
 
 3. Fix any linting issues:
 
 ```bash
-npm run lint:fix
+pnpm run lint:fix
 ```
 
 4. Preview PDF output:
 
 ```bash
-npm run build:pdf
+pnpm run build:pdf
 ```
 
 5. Commit and push:
@@ -246,13 +229,11 @@ Modify `docs/_config.yml` for Jekyll theme customization:
 
 | Script                 | Description                                         |
 | ---------------------- | --------------------------------------------------- |
-| `npm run lint`         | Check text quality with textlint                    |
-| `npm run lint:fix`     | Auto-fix linting issues                             |
-| `npm run build:pdf`    | Generate both Japanese and English PDFs             |
-| `npm run build:pdf:ja` | Generate Japanese PDF only                          |
-| `npm run build:pdf:en` | Generate English PDF only                           |
-| `npm run prepare`      | Set up Git hooks (runs automatically after install) |
-
+| `pnpm run lint`         | Check text quality with textlint                    |
+| `pnpm run lint:fix`     | Auto-fix linting issues                             |
+| `pnpm run build:pdf`    | Generate both Japanese and English PDFs             |
+| `pnpm run build:pdf:ja` | Generate Japanese PDF only                          |
+| `pnpm run build:pdf:en` | Generate English PDF only                           |
 ## Troubleshooting
 
 ### PDF Generation Issues
@@ -261,11 +242,11 @@ If PDF generation fails:
 
 ```bash
 # Clear node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
+rm -rf node_modules
+pnpm install
 
 # Try generating again
-npm run build:pdf
+pnpm run build:pdf
 ```
 
 ### Textlint Errors
@@ -273,18 +254,8 @@ npm run build:pdf
 If textlint reports errors:
 
 1. Review the specific rule violation in the output
-2. Fix manually or use `npm run lint:fix` for auto-fixes
+2. Fix manually or use `pnpm run lint:fix` for auto-fixes
 3. For false positives, add exceptions in `.textlintrc`
-
-### Git Hooks Not Working
-
-Reinstall hooks:
-
-```bash
-npm run prepare
-# or
-npx husky install
-```
 
 ## License
 
@@ -296,5 +267,4 @@ Built with:
 
 - [textlint](https://github.com/textlint/textlint) - Text linting
 - [md-to-pdf](https://www.npmjs.com/package/md-to-pdf) - PDF generation
-- [husky](https://github.com/typicode/husky) - Git hooks
 - [Jekyll](https://jekyllrb.com/) - GitHub Pages publishing
