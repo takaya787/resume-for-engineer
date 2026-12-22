@@ -94,25 +94,45 @@ _Period: February 2025 - May 2025 | Team Size: 8 people | Technology: Java 8, Sp
 
 ---
 
-**[Project 2] STORES Booking Payment System Migration**
+**[Project 2] STORES Reservation Payment System (PSP) Migration**
 _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby 3.4 | Role: Member_
 
-**Purpose:**
+**Overview:**
 
-- **Reduction of payment fees and improved stability for a service with GMV of over 1 billion yen**
+- **Migrated the PSP from Stripe to GMO Payment Gateway (GMO PG) for STORES Reservation, a service with monthly GMV of approximately 1.5 billion yen, covering all merchants capable of advance payment (tens of thousands of merchants)**
+- The goal was to reduce payment fees by tens of millions of yen per year by moving payouts to an in-house payout platform, and to improve operations through in-house systems
 
-**Responsibilities:**
+**Role:**
 
-- Led server-side implementation of payment functionality using GMO Payment Gateway
-- Implemented 3D Secure authentication on both frontend and server-side
-- Proposed and implemented migration strategy for payment, screening, and settlement from Stripe to GMO
-- Proposed a phased migration plan starting with new contracts
-- Implemented data migration from Stripe to GMO and ensured data integrity
+- The PSP migration project comprised three epics — payments, screening, and payouts. I mainly owned payments and defined the payment release strategy, and also contributed to development of the payout epic
 
-**Results:**
+**Challenges and Constraints:**
 
-- Completed migration of all payment, screening, and settlement operations with zero downtime
-- Achieved annual cost savings of tens of millions of yen through improved payment fee rates
+- About 80% of payments were monthly tuition charges, concentrated between midnight and 5 a.m. on the first day of each month. Migrating without stopping these tuition payments was the biggest constraint
+- Stripe had handled merchant screening itself, so moving to GMO PG required building an in-house screening system
+
+**Migration Decisions:**
+
+- Separated screening and payouts into their own platforms, building the payout platform from scratch with future unification of payout functions in mind
+- Chose the merchant, not the store, as the migration unit. Migrating store by store would have left some stores of the same merchant able to take payments and others not, which would have been hard to explain to customers; a unified experience per customer was preferable. Card data was also shared within a merchant, so the granularity of card migration was aligned with the payment switch
+- Started new merchants on GMO PG from the outset to validate behavior, then migrated existing merchants in five batches to limit the impact on tuition payments
+
+**Execution:**
+
+- Designed and implemented the redirect mechanism for 3D Secure authentication and server-side payment state management
+- Migrated card data through a third-party transfer between Stripe and GMO PG; our side submitted the target IDs, mapped them to our user IDs, and re-registered cards based on the transfer results. After re-registration, asynchronously verified every migrated user, confirming from the last four digits and brand that the correct card was registered with GMO PG
+- Built the payout platform: payout amount management, bank account registration, creation of payout schedules and payout data, and a GraphQL API receiving the event data that payouts are based on
+
+**Difficulties Faced:**
+
+- About three months after release, an inquiry revealed that Amex cards alone could not complete payments. Amex security codes are four digits, but card data had been tokenized at the point three digits were entered. The test environment did not validate security codes, so the issue did not reproduce there, and the error was indistinguishable from fraudulent card use, which delayed detection
+  - Response: prepared a test merchant in the production environment usable with all brands, and added payment confirmation for each brand to the test items
+
+**Outcomes:**
+
+- Completed the migration of tens of thousands of merchants with no downtime and no maintenance window
+- Enabled inquiry handling that was impossible through Stripe, such as redoing a payout for a specific merchant, on the in-house platform
+- This payout platform later took on the online store business as well, becoming the company-wide payout platform
 
 ---
 
