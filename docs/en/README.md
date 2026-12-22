@@ -116,25 +116,36 @@ _Period: June 2025 - June 2026 | Team Size: 4 people | Technology: Rails 8, Ruby
 
 ---
 
-**[Project 3] STORES Booking Credit Card Fee Reduction for SMBs**
-_Period: July 2026 - August 2026 | Team Size: 4 people | Technology: Rails 8, Ruby 4.0 | Role: Lead Engineer_
+**[Project 3] STORES Booking Payment Fee Reduction for SMBs**
+_Period: July 2026 - August 2026 | Team Size: 2 people | Technology: Rails 8, Ruby 4.0 | Role: Lead Engineer_
 
-**Purpose:**
+**Overview:**
 
-- **Reducing credit card processing fees for small and medium-sized businesses to deliver a better product for users**
+- **Revising payment rates for all stores alongside a plan change, reducing payment fees for SMBs that meet the application criteria**
+- The fee reduction covered about 30% of all stores (tens of thousands); the eligibility criteria came from the business side and the rate structure from the planning team
 
-**Responsibilities:**
+**Role:**
 
-- Led a team of 4 engineers as Lead Engineer, from initial design exploration through development
-- Implemented the screening feature to determine merchant eligibility for reduced fees
-- Implemented wholesale rates and merchant-facing rates for credit card payments
-  - Designed and implemented a rate structure where merchant-facing rates vary by pricing plan and by fee-reduction eligibility
-- Planned and executed separate release strategies for existing and new merchants
+- As Lead Engineer, set the overall direction, then split the work in a team of 2 into external-system integration around plans and internal data around rates; personally implemented the internal data side
+
+**Challenges and Constraints:**
+
+- Switch the prepayment rates of all merchants uniformly to the new rates from 00:00 on the release date
+- Rates also change through user flows such as plan applications, so concurrent changes had to be reflected without gaps
+
+**Key Decisions:**
+
+- Together with the PM, treated the release as a must-ship and set the scope by separating what was required at release from what was not
+- Pre-registered the new rates with the release date as their effective date, and in user flows fixed the effective date to max(release date, current time), migrating all merchants at once with no missed updates
+
+**Execution:**
+
+- Introduced a scheduled batch that verifies post-payment rates and an audit trail of rate diffs, so incorrect rates could be detected and traced early after release
 
 **Results:**
 
-- Migrated the rate structure for over 100,000 new and existing merchants
-- Achieved six months of stable operation with zero bug reports related to the new rate structure
+- Completed the migration of all merchants to the new rates with zero rate errors at release
+- The scheduled batch detected cases where rates were not propagated from an external system on the first payment, allowing them to be resolved before reaching user inquiries
 
 ---
 
