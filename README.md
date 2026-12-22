@@ -27,7 +27,7 @@ An automated resume management system with multi-format publishing (Markdown, PD
 
 ## Prerequisites
 
-- Node.js v26 or higher (`engines.node` in `package.json`, `.nvmrc`)
+- Node.js v24 (`engines.node` in `package.json`, `.nvmrc`)
 - pnpm 12.30.1 (pinned via `packageManager` in `package.json`)
 - Git
 
@@ -64,7 +64,7 @@ resume-for-engineer/
 │       ├── build-pdf.yml   # PDF generation on tag push
 │       └── lint-text.yml   # Text linting on push/PR
 ├── .textlintrc             # Japanese text linting rules
-├── .nvmrc                  # Node.js version (26) used by CI
+├── .nvmrc                  # Node.js version (24) used by CI
 ├── package.json            # Project dependencies and scripts
 ├── pnpm-lock.yaml          # pnpm lockfile
 └── pnpm-workspace.yaml     # pnpm settings (allowed build scripts)
