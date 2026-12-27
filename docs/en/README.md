@@ -77,15 +77,23 @@ My strength is having the judgment for both: entertainment development that deli
 **[Project 1] STORES Payment and STORES Integration Enhancement**
 _Period: February 2025 - May 2025 | Team Size: 8 people | Technology: Java 8, Spring Boot | Role: Member_
 
-**Purpose:**
+**Overview:**
 
-- **Enhancing product value through strengthened inter-service integration**
+- **Integrating STORES Payment into the STORES service platform to enhance product value through strengthened inter-service integration**
 
-**Responsibilities:**
+**Role:**
 
-- Implemented STORES login support for STORES Payment using OIDC
-- Developed data integration features with STORES onboarding service
-- Handled service design with eventual consistency across multiple services in STORES' microservice architecture
+- Member of a team of 8, responsible for feature implementation and service design
+
+**Challenges and Constraints:**
+
+- Design services that account for eventual consistency across multiple services in STORES' microservice architecture
+
+**Execution:**
+
+- Owned the authentication connecting STORES Payment to the STORES service platform: implemented STORES login support using OIDC
+- Owned inter-service data integration: developed data integration features with the STORES onboarding service
+- Handled service design with eventual consistency across multiple services in mind
 
 ---
 
